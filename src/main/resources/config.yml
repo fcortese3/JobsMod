@@ -1,0 +1,32 @@
+# =============================================================================
+# JobsMod — plugin-level configuration
+# =============================================================================
+# Everything numeric or tweakable lives in a YAML file. Edit freely and run
+# /reload confirm (or restart) to apply changes.
+# =============================================================================
+
+# Schema version for future migrations. Don't change.
+config-version: 1
+
+# Cooldown between job switches in REAL hours (not in-game time).
+# First-ever selection ignores this. Ops can override via /job admin reset.
+job-switch-cooldown-hours: 48
+
+# If true, new players are frozen (blindness + mining fatigue + event-cancel)
+# until they select a job on first join. Set to false for softer onboarding.
+force-selection-on-first-join: true
+
+# How often (seconds) dirty player data is flushed to disk asynchronously.
+# Final flush always happens synchronously on server stop.
+autosave-interval-seconds: 60
+
+# GUI chest size. Must be a multiple of 9: 9, 18, 27, 36, 45, or 54.
+gui-size: 27
+
+# Chest title shown at the top of the selection GUI.
+gui-title: "Choose your Job"
+
+# Item slots (0-indexed) where each of the 6 jobs appears in the GUI.
+# Order matches the order jobs are declared in jobs.yml.
+# With gui-size 27, valid slots are 0-26.
+gui-job-slots: [10, 12, 14, 20, 22, 24]

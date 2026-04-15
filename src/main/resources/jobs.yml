@@ -1,0 +1,257 @@
+# =============================================================================
+# JobsMod — job definitions
+# =============================================================================
+# Each job has:
+#   display-name    : shown in chat/GUI
+#   icon            : Bukkit Material name used for the GUI item
+#   color           : Adventure NamedTextColor (BLACK, DARK_BLUE, DARK_GREEN,
+#                     DARK_AQUA, DARK_RED, DARK_PURPLE, GOLD, GRAY, DARK_GRAY,
+#                     BLUE, GREEN, AQUA, RED, LIGHT_PURPLE, YELLOW, WHITE)
+#   tagline         : one-liner describing the role
+#   quota           : per-(5 in-game days) resource quota (for future phase)
+#   buffs / debuffs : raw numeric values (reserved for future enforcement
+#                     phase; SAFE to tweak now, nothing applies them yet)
+#   craftable-iron-tools : Materials this job can craft at iron tier
+#   display.buffs / display.debuffs : human-readable lore shown in the GUI
+#
+# The 6 keys under `jobs:` define both the job set AND their GUI order.
+# You can rename, reorder, or (in theory) add new jobs here — the plugin
+# loads them dynamically. Keep the `gui-job-slots` list in config.yml in
+# sync with the number of jobs.
+# =============================================================================
+
+jobs-version: 1
+
+jobs:
+
+  # ---------------------------------------------------------------------------
+  farmer:
+    display-name: "Farmer"
+    icon: WHEAT
+    color: GREEN
+    tagline: "The commune's food provider."
+    quota: 32
+    buffs:
+      crop-yield-multiplier: 3.0
+      seed-variety-bonus-chance: 0.02
+      animal-drops-multiplier: 2.0
+      animal-breed-cooldown-reduction: 0.5
+      fishing-yield-multiplier: 2.5
+      fishing-treasure-multiplier: 3.0
+      crop-growth-aura-radius: 8
+      saturation-amplifier: 0
+    debuffs:
+      ore-drops-reduction: 0.8
+      mining-fatigue-below-y: 60
+      mining-fatigue-amplifier: 0
+      wood-drops-reduction: 0.6
+      mob-damage-reduction: 0.4
+      smelting-speed-reduction: 0.25
+    craftable-iron-tools: [IRON_HOE, SHEARS]
+    display:
+      buffs:
+        - "3x crop yield"
+        - "2% seed variety bonus"
+        - "2x animal drops"
+        - "50% faster animal breeding"
+        - "2.5x fishing yield + 3x treasure"
+        - "Permanent Saturation I"
+        - "Crop growth aura (8 block radius)"
+      debuffs:
+        - "80% reduced ore drops"
+        - "Mining Fatigue I below Y=60"
+        - "60% reduced wood drops"
+        - "40% reduced mob damage"
+        - "Only crafts iron hoes & shears"
+        - "25% slower smelting"
+
+  # ---------------------------------------------------------------------------
+  miner:
+    display-name: "Miner"
+    icon: IRON_PICKAXE
+    color: GRAY
+    tagline: "The commune's industrial supplier."
+    quota: 16
+    buffs:
+      ore-drops-multiplier: 2.0
+      fortune-level: 2
+      haste-below-y: 60
+      haste-amplifier: 1
+      fall-damage-reduction: 0.25
+      stone-drops-multiplier: 2.0
+      ore-sense-chance: 0.10
+    debuffs:
+      crop-yield-reduction: 0.75
+      animal-drops-reduction: 0.7
+      fishing-yield-reduction: 0.75
+      wood-drops-reduction: 0.65
+      hunger-drain-increase: 0.15
+    craftable-iron-tools: [IRON_PICKAXE]
+    display:
+      buffs:
+        - "2x ore drops"
+        - "Fortune II equivalent always active"
+        - "Permanent Haste II underground"
+        - "25% reduced fall damage"
+        - "2x stone & cobblestone drops"
+        - "Ore sense (passive radar)"
+        - "Only crafts iron pickaxes"
+      debuffs:
+        - "75% reduced crop yield"
+        - "70% reduced animal yield"
+        - "75% reduced fishing yield"
+        - "65% reduced wood drops"
+        - "15% increased hunger drain"
+
+  # ---------------------------------------------------------------------------
+  lumberjack:
+    display-name: "Lumberjack"
+    icon: IRON_AXE
+    color: GOLD
+    tagline: "Master of the forests."
+    quota: 32
+    buffs:
+      wood-drops-multiplier: 3.0
+      area-fell-enabled: true
+      sapling-drop-multiplier: 2.0
+      birds-nest-chance: 0.08
+      apple-drop-multiplier: 2.0
+    debuffs:
+      ore-drops-reduction: 0.8
+      mining-fatigue-below-y: 40
+      mining-fatigue-amplifier: 0
+      crop-yield-reduction: 0.7
+      fishing-yield-reduction: 1.0
+      combat-damage-reduction: 0.5
+    craftable-iron-tools: [IRON_AXE]
+    display:
+      buffs:
+        - "3x wood drops"
+        - "Area fell (whole tree in one click)"
+        - "2x sapling drop rate"
+        - "8% bird's nest chance"
+        - "2x apple drops from oak leaves"
+        - "Only crafts iron axes"
+      debuffs:
+        - "80% reduced ore drops"
+        - "Mining Fatigue I below Y=40"
+        - "70% reduced crop yield"
+        - "Cannot fish (line always snaps)"
+        - "50% reduced combat damage"
+
+  # ---------------------------------------------------------------------------
+  cook:
+    display-name: "Cook"
+    icon: COOKED_BEEF
+    color: RED
+    tagline: "The commune's food processor."
+    quota: 16
+    buffs:
+      food-cooking-multiplier: 2.0
+      food-crafting-multiplier: 2.0
+      meals-system-enabled: true
+      personal-food-efficiency: 2.0
+      food-smelting-speed-bonus: 0.5
+      fuel-efficiency-bonus: 0.25
+    debuffs:
+      ore-drops-reduction: 0.9
+      wood-drops-reduction: 0.8
+      crop-yield-reduction: 0.65
+      combat-damage-reduction: 0.6
+      slowness-amplifier: 0
+      iron-weapon-damage-reduction: 0.5
+    craftable-iron-tools: []
+    display:
+      buffs:
+        - "2x food cooking output"
+        - "2x food crafting output"
+        - "Exclusive Meals system (job buffs)"
+        - "Personal food restores double hunger"
+        - "50% faster food smelting"
+        - "25% better fuel efficiency"
+      debuffs:
+        - "90% reduced ore drops"
+        - "80% reduced wood drops"
+        - "65% reduced crop yield"
+        - "60% reduced combat damage"
+        - "Permanent Slowness I"
+        - "Iron+ weapons do 50% damage"
+
+  # ---------------------------------------------------------------------------
+  explorer:
+    display-name: "Explorer"
+    icon: COMPASS
+    color: AQUA
+    tagline: "The commune's sword, scout, and XP farm."
+    quota: 8
+    buffs:
+      melee-damage-multiplier: 2.0
+      mob-damage-taken-reduction: 0.3
+      mob-drops-multiplier: 3.0
+      xp-multiplier: 2.0
+      speed-above-y: 60
+      speed-amplifier: 1
+      structure-loot-multiplier: 2.0
+      discovery-chunk-bonus-chance: 0.05
+    debuffs:
+      ore-drops-reduction: 0.8
+      crop-yield-reduction: 0.8
+      wood-drops-reduction: 0.7
+      food-effectiveness-reduction: 0.3
+      sleep-health-penalty: 0.3
+    craftable-iron-tools: []
+    display:
+      buffs:
+        - "2x melee damage to all mobs"
+        - "30% reduced mob damage taken"
+        - "3x mob drops"
+        - "2x XP from mob kills"
+        - "Permanent Speed II above Y=60"
+        - "2x loot from structure chests"
+        - "5% rare drop in newly discovered chunks"
+      debuffs:
+        - "80% reduced ore drops"
+        - "80% reduced crop yield"
+        - "70% reduced wood drops"
+        - "30% less food effectiveness"
+        - "Sleep wakes you at 70% health"
+
+  # ---------------------------------------------------------------------------
+  craftsman:
+    display-name: "Craftsman"
+    icon: ANVIL
+    color: LIGHT_PURPLE
+    tagline: "The commune's manufacturer."
+    quota: 3
+    buffs:
+      bonus-craft-chance: 0.5
+      masterwork-chance: 0.1
+      anvil-repair-cost-reduction: 0.5
+      material-reclamation-percent: 0.5
+      stonecutting-multiplier: 2.0
+      tool-durability-bonus: 0.25
+      exclusive-recipes-enabled: true
+    debuffs:
+      ore-drops-reduction: 0.75
+      crop-yield-reduction: 0.8
+      fishing-yield-reduction: 0.8
+      wood-drops-reduction: 0.6
+      combat-damage-reduction: 0.5
+      damage-taken-increase: 0.25
+    craftable-iron-tools: []
+    display:
+      buffs:
+        - "50% bonus crafting output"
+        - "10% Masterwork chance (enchanted gear)"
+        - "50% cheaper anvil repairs"
+        - "Material reclamation (un-craft items)"
+        - "2x stonecutter output"
+        - "25% tool durability on self"
+        - "Exclusive reinforced recipes"
+      debuffs:
+        - "75% reduced ore drops"
+        - "80% reduced crop yield"
+        - "80% reduced fishing yield"
+        - "60% reduced wood drops"
+        - "50% reduced combat damage"
+        - "25% more damage taken"

@@ -1,0 +1,21 @@
+name: JobsMod
+version: 1.0
+main: com.pressf.jobsmod.JobsMod
+api-version: '1.21'
+author: pressf
+description: Specialised job roles with buffs, debuffs, and forced cooperation.
+
+commands:
+  job:
+    description: Select, view, or manage your job.
+    aliases: [jobs]
+    usage: /job [select|current|info|list|admin] ...
+    permission: jobsmod.command.job
+
+permissions:
+  jobsmod.command.job:
+    description: Base access to the /job command.
+    default: true
+  jobsmod.command.job.admin:
+    description: Force-assign jobs or reset cooldowns for any player.
+    default: op

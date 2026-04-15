@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./gradlew.bat build:*)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/Program Files/Eclipse Adoptium/**)",
+      "Bash(JAVA_HOME=\"C:/Users/fcort/.jdks/temurin-21.0.10\" ./gradlew.bat build)",
+      "Bash(JAVA_HOME=\"C:/Users/fcort/.jdks/temurin-21.0.10\" \"C:/Users/fcort/.jdks/temurin-21.0.10/bin/jar.exe\" tf C:/Users/fcort/IdeaProjects/JobsMod/build/libs/JobsMod-1.0-SNAPSHOT.jar)",
+      "Bash(./gradlew build:*)",
+      "Bash(unzip -l JobsMod-1.0-SNAPSHOT.jar)",
+      "Bash(unzip -p JobsMod-1.0-SNAPSHOT.jar plugin.yml)"
+    ]
+  }
+}
